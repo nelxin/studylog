@@ -38,7 +38,7 @@ pub fn load_data() -> Result<StudyLogData, Box<dyn std::error::Error>> {
         }
     };
 
-    load_data_from_path(&path);
+    load_data_from_path(&path)
 }
 
 pub fn save_data(data: &StudyLogData) -> Result<(), Box<dyn std::error::Error>> {
@@ -52,11 +52,10 @@ pub fn save_data(data: &StudyLogData) -> Result<(), Box<dyn std::error::Error>> 
         }
     };
 
-    save_data_to_path(&path, data);
+    save_data_to_path(&path, data)
 }
 
-
-pub fn load_data_from_path(path: &PathBuf) -> Result<StudyLogData, Box<dyn std::error::Error>>{
+pub fn load_data_from_path(path: &PathBuf) -> Result<StudyLogData, Box<dyn std::error::Error>> {
     if !path.exists() {
         return Ok(StudyLogData {
             next_id: 1,
@@ -71,10 +70,13 @@ pub fn load_data_from_path(path: &PathBuf) -> Result<StudyLogData, Box<dyn std::
     Ok(data)
 }
 
-pub fn save_data_to_path(path:&PathBuf, data: StudyLogData) -> Result<(), Box<dyn std::error::Error>> {
+pub fn save_data_to_path(
+    path: &PathBuf,
+    data: &StudyLogData,
+) -> Result<(), Box<dyn std::error::Error>> {
     ensure_storage_directory(&path)?;
 
-    let contents = serde_json::to_string_pretty(data)?;
+    let contents = serde_json::to_string_pretty(&data)?;
 
     let temp_path = path.with_extension("json.tmp");
 
