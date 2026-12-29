@@ -2,7 +2,7 @@ use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct StudySession{
+pub struct StudySession {
     pub id: u64,
     pub course: String,
     pub topic: String,
@@ -12,7 +12,7 @@ pub struct StudySession{
 }
 
 #[derive(Debug, Serialize, Deserialize)]
-pub struct StudyLogData{
+pub struct StudyLogData {
     pub next_id: u64,
-    pub session: Vec<StudySession>,
+    pub sessions: Vec<StudySession>,
 }
